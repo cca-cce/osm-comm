@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local iframe test</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; background: #e8f7ed; color: #173c26; padding: 1rem; }
+    button { font: inherit; padding: 0.5rem 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Local test page loaded</h1>
+  <p>This is the standalone iframe test page.</p>
+  <button id="test" type="button">Test JavaScript</button>
+  <p id="status" role="status">Waiting for button click.</p>
+  <script>
+    document.getElementById('test').addEventListener('click', () => {
+      document.getElementById('status').textContent = 'JavaScript works in this frame.';
+    });
+  </script>
+</body>
+</html>
