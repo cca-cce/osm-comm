@@ -6,14 +6,15 @@
   <title>SKOC62 Exam Trainer</title>
   <style>
     :root {
-      --bg: #f3efe4;
-      --panel: rgba(255, 252, 245, 0.88);
-      --text: #1f1a17;
-      --muted: #6a625b;
-      --border: rgba(31, 26, 23, 0.12);
-      --shadow: 0 20px 60px rgba(52, 41, 31, 0.12);
-      --accent: #8b5e34;
-      --disabled: #c7c0b8;
+      color-scheme: dark;
+      --bg: #101316;
+      --panel: #1b2025;
+      --text: #faf3e6;
+      --muted: #bac3c8;
+      --border: #39434a;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
+      --accent: #efbd82;
+      --disabled: #78838b;
     }
 
     * {
@@ -26,9 +27,9 @@
       display: grid;
       place-items: center;
       background:
-        radial-gradient(circle at top left, rgba(139, 94, 52, 0.16), transparent 30%),
-        radial-gradient(circle at bottom right, rgba(73, 112, 91, 0.14), transparent 32%),
-        linear-gradient(180deg, #f6f2e9 0%, #ece5d7 100%);
+        radial-gradient(circle at top left, #332820, transparent 42%),
+        radial-gradient(circle at bottom right, #16312e, transparent 45%),
+        var(--bg);
       color: var(--text);
       font-family: Georgia, "Times New Roman", serif;
       padding: 24px;
@@ -42,7 +43,7 @@
       background: var(--panel);
       box-shadow: var(--shadow);
       text-align: center;
-      backdrop-filter: blur(10px);
+      overflow-wrap: anywhere;
     }
 
     .meta {
@@ -60,7 +61,7 @@
     .meta span {
       padding: 6px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
+      background: #242b31;
       border: 1px solid var(--border);
     }
 
@@ -77,7 +78,7 @@
       max-width: 36ch;
       font-size: clamp(1.25rem, 2vw, 1.7rem);
       line-height: 1.5;
-      color: #2c241f;
+      color: #dddcd6;
     }
 
     .status {
@@ -102,24 +103,29 @@
     button {
       border: 0;
       border-radius: 18px;
-      background: #fff;
+      background: #37444f;
       color: var(--text);
       min-width: 84px;
       height: 64px;
       font-size: 1.8rem;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-      transition: transform 120ms ease, background 120ms ease, opacity 120ms ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      transition: transform 120ms ease, background 120ms ease;
     }
 
     button:hover:not(:disabled) {
       transform: translateY(-2px);
-      background: #fffaf3;
+      background: #495c6b;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
     }
 
     button:disabled {
       cursor: not-allowed;
-      opacity: 0.45;
+      background: #252c32;
       color: var(--disabled);
       box-shadow: none;
     }
@@ -130,29 +136,37 @@
       height: 48px;
       font-size: 1rem;
       background: var(--accent);
-      color: #fffaf3;
+      color: #261b10;
     }
 
-    .back-btn {
-      background: #49615a;
-      color: #f9f5ee;
+    .back-btn:enabled {
+      background: #28564e;
+      color: #d3fff2;
     }
 
     .back-btn:hover:not(:disabled) {
-      background: #3b4f49;
+      background: #326e63;
     }
 
     .reset:hover:not(:disabled) {
-      background: #744b27;
+      background: #ffd19d;
     }
 
     @media (max-width: 640px) {
-      .controls {
-        gap: 10px;
+      body {
+        padding: 12px;
+      }
+
+      .app {
+        padding: 24px 12px;
+      }
+
+      .controls, .control-group {
+        gap: 8px;
       }
 
       button {
-        min-width: 72px;
+        min-width: min(18vw, 72px);
         height: 58px;
       }
     }
@@ -186,6 +200,10 @@
     <button class="reset" id="reset-btn" type="button">Reset session</button>
   </main>
 
+  <!-- Offline copy. After editing qna.tsv, run python sync_qna.py. -->
+  <script id="offline-tsv" type="application/json">
+"row_index\ttheme\ttheme_name\tlevel\tquestion\tanswer\n1\t1\tforskningsdesign\tE\tVad är en hypotes?\tEtt testbart påstående om ett förväntat samband mellan variabler.\n2\t1\tforskningsdesign\tE\tVad är skillnaden mellan oberoende och beroende variabel?\tDen oberoende variabeln antas påverka den beroende variabeln som är utfallet man vill förklara.\n3\t1\tforskningsdesign\tE\tVad menas med kausalitet?\tAtt en faktor faktiskt påverkar en annan faktor och bidrar till att skapa ett utfall.\n4\t1\tforskningsdesign\tE\tVad är ett experiment?\tEn design där forskaren manipulerar en oberoende variabel för att studera dess effekt.\n5\t1\tforskningsdesign\tE\tVad är en kontrollgrupp?\tEn grupp som inte får behandlingen och används som jämförelse.\n6\t1\tforskningsdesign\tE\tVad är en confounder eller störfaktor?\tEn tredje variabel som påverkar både den oberoende och den beroende variabeln och därmed kan snedvrida sambandet.\n7\t1\tforskningsdesign\tC\tMotivera varför din design möjliggör eller inte möjliggör kausala slutsatser.\tKausala slutsatser kräver kontroll över alternativa förklaringar till exempel genom experiment eller statistisk kontroll.\n8\t1\tforskningsdesign\tC\tHur relaterar regression till orsaksanalys?\tRegression visar samband mellan variabler men ger inte automatiskt kausala slutsatser utan en lämplig forskningsdesign.\n9\t1\tforskningsdesign\tC\tHur hanterar du confounding variables?\tGenom randomisering, kontrollvariabler, matchning eller annan statistisk kontroll.\n10\t1\tforskningsdesign\tC\tHur säkerställs intern validitet i experiment?\tGenom randomisering, kontrollgrupper och standardiserade procedurer.\n11\t1\tforskningsdesign\tC\tHur kan en experimentell manipulation ifrågasättas?\tOm manipulationen inte påverkar deltagarna som avsett eller upplevs orealistisk.\n12\t1\tforskningsdesign\tC\tVilken roll har tidsordning i kausal analys?\tOrsaken måste komma före effekten för att ett kausalt påstående ska vara trovärdigt.\n13\t1\tforskningsdesign\tC\tVarför räcker inte korrelation för att visa orsak?\tFör att sambandet kan bero på slump, omvänd kausalitet eller en tredje variabel.\n14\t1\tforskningsdesign\tA\tDiskutera kausalitet i relation till din design och alternativa designval.\tKausalitet kräver tidsordning och kontroll över alternativa förklaringar och kan stärkas genom experimentella eller kvasi-experimentella designer.\n15\t1\tforskningsdesign\tA\tHur kan experimentell design skapa artificiella effekter?\tLaboratoriemiljöer kan påverka beteende så att resultaten inte speglar verkliga situationer.\n16\t1\tforskningsdesign\tA\tHur relaterar din analys till orsaksanalysens logik?\tAnalysen undersöker om förändringar i en oberoende variabel systematiskt hänger ihop med förändringar i utfallet.\n17\t1\tforskningsdesign\tA\tHur kan du försvara din design inför en kvalitativ forskare?\tGenom att visa att designen möjliggör systematisk hypotesprövning och generalisering.\n18\t1\tforskningsdesign\tA\tHur kan du kombinera kvalitativ och kvantitativ design?\tGenom mixed methods där kvalitativa data ger djup och kvantitativa data ger generaliserbarhet.\n19\t1\tforskningsdesign\tA\tNär är en kvasi-experimentell design ett rimligt alternativ?\tNär randomisering inte är möjlig men man ändå kan utnyttja naturliga variationer eller policyförändringar för att stärka kausala slutsatser.\n20\t1\tforskningsdesign\tA\tHur kan omvänd kausalitet prövas eller diskuteras?\tGenom att analysera tidsordning, använda longitudinella data eller diskutera alternativa mekanismer där utfallet kan påverka orsaken.\n21\t2\toperationalisering\tE\tVad är operationalisering?\tAtt göra ett abstrakt begrepp mätbart genom indikatorer eller variabler.\n22\t2\toperationalisering\tE\tVad är en Likertskala?\tEn skala där respondenter anger graden av instämmande i ett påstående.\n23\t2\toperationalisering\tE\tVad är en nominalskala?\tEn kategorisk variabel utan rangordning till exempel land eller kön.\n24\t2\toperationalisering\tE\tVad är en ordinalskala?\tEn variabel med rangordning men utan lika avstånd mellan nivåerna.\n25\t2\toperationalisering\tE\tVad är en indikator?\tEtt observerbart mått som används för att representera ett teoretiskt begrepp.\n26\t2\toperationalisering\tE\tVad är en intervallskala?\tEn skala där avstånden mellan värden kan tolkas som lika stora men där nollpunkten inte nödvändigtvis är absolut.\n27\t2\toperationalisering\tC\tHur har du operationaliserat ditt teoretiska fenomen?\tGenom att välja indikatorer som representerar begreppet och mäta dem empiriskt.\n28\t2\toperationalisering\tC\tHur påverkar operationalisering tolkningen?\tOlika operationaliseringar kan ge olika resultat och därmed olika tolkningar.\n29\t2\toperationalisering\tC\tHur påverkar operationalisering generaliserbarhet?\tOm måttet inte fångar begreppet korrekt kan resultaten bli svåra att generalisera.\n30\t2\toperationalisering\tC\tHur påverkar skalnivå val av analys?\tSkalnivån avgör vilka statistiska metoder som kan användas.\n31\t2\toperationalisering\tC\tHur bedömer du om en indikator är rimlig?\tGenom att pröva om den ligger nära teorin och fångar den aspekt av begreppet som är central för studien.\n32\t2\toperationalisering\tC\tVarför används flera indikatorer för samma begrepp?\tFör att komplexa begrepp ofta fångas bättre och mer stabilt med flera mått än med ett enda.\n33\t2\toperationalisering\tC\tHur skiljer sig direkt och indirekt mätning?\tDirect mätning registrerar fenomenet direkt medan indirekt mätning använder proxyvariabler eller indikatorer.\n34\t2\toperationalisering\tA\tHur påverkar ontologiska antaganden operationalisering?\tSynen på vad som existerar påverkar hur begrepp definieras och mäts.\n35\t2\toperationalisering\tA\tDiskutera sambandet mellan teori och variabelkonstruktion.\tTeorin avgör vilka variabler som behövs och hur de ska operationaliseras.\n36\t2\toperationalisering\tA\tHur skulle resultaten förändras vid annan operationalisering?\tOlika indikatorer kan mäta olika aspekter och därmed ge andra resultat.\n37\t2\toperationalisering\tA\tHur kan operationalisering skapa systematiska bias?\tOm måttet systematiskt över- eller underskattar fenomenet.\n38\t2\toperationalisering\tA\tHur kan val av cut-off-värden påverka resultatet?\tOlika gränsvärden kan flytta observationer mellan kategorier och därmed förändra tolkningen av sambanden.\n39\t2\toperationalisering\tA\tNär kan standardiserade mått vara olämpliga?\tNär begreppet är starkt kontextbundet eller när standardmåttet inte passar populationen som studeras.\n40\t2\toperationalisering\tA\tHur kan kulturell kontext påverka jämförbarheten i ett mått?\tSamma indikator kan tolkas olika i olika sammanhang vilket försvårar jämförelser mellan grupper eller länder.\n41\t3\tvaliditet_reliabilitet\tE\tVad är reliabilitet?\tOm en mätning ger samma resultat vid upprepade mätningar.\n42\t3\tvaliditet_reliabilitet\tE\tVad är validitet?\tOm ett mått verkligen mäter det som det avser att mäta.\n43\t3\tvaliditet_reliabilitet\tE\tVad är intern validitet?\tHur väl studien visar att ett samband är kausalt.\n44\t3\tvaliditet_reliabilitet\tE\tVad är extern validitet?\tHur väl resultaten kan generaliseras till andra sammanhang.\n45\t3\tvaliditet_reliabilitet\tE\tVad är ett mätfel?\tEn skillnad mellan det sanna värdet och det värde som faktiskt registreras.\n46\t3\tvaliditet_reliabilitet\tE\tVad är begreppsvaliditet?\tHur väl ett mått fångar det teoretiska begrepp som det ska representera.\n47\t3\tvaliditet_reliabilitet\tE\tVad menas med test-retest-reliabilitet?\tAtt samma mätning ger liknande resultat när den upprepas vid två olika tidpunkter.\n48\t3\tvaliditet_reliabilitet\tC\tHur säkerställer du begreppsvaliditet?\tGenom etablerade mått och genom att testa om indikatorerna verkligen mäter begreppet.\n49\t3\tvaliditet_reliabilitet\tC\tHur kan mätfel uppstå?\tGenom otydliga frågor, missförstånd eller tekniska problem.\n50\t3\tvaliditet_reliabilitet\tC\tHur kan man stärka reliabiliteten?\tGenom standardiserad datainsamling och tydliga frågor.\n51\t3\tvaliditet_reliabilitet\tC\tHur kan pilotstudier stärka validitet och reliabilitet?\tGenom att upptäcka otydligheter, tekniska problem och svaga indikatorer innan huvudinsamlingen startar.\n52\t3\tvaliditet_reliabilitet\tC\tVad är skillnaden mellan slumpmässiga och systematiska mätfel?\tSlumpmässiga fel varierar osystematiskt medan systematiska fel snedvrider resultaten i en bestämd riktning.\n53\t3\tvaliditet_reliabilitet\tC\tHur kan intervjuareffekter påverka reliabiliteten?\tOlika intervjuare kan formulera frågor eller reagera olika vilket gör att svaren blir mindre jämförbara.\n54\t3\tvaliditet_reliabilitet\tA\tIdentifiera och analysera den största validitetsrisken i din studie.\tTill exempel selektionsbias eller mätfel som kan snedvrida resultaten.\n55\t3\tvaliditet_reliabilitet\tA\tHur kan intern och extern validitet stå i konflikt?\tStrikt kontroll ökar intern validitet men kan minska realism och generaliserbarhet.\n56\t3\tvaliditet_reliabilitet\tA\tDiskutera reliabilitetens begränsningar.\tEtt mått kan vara konsekvent men ändå mäta fel sak.\n57\t3\tvaliditet_reliabilitet\tA\tHur kan begreppsvaliditet testas empiriskt?\tGenom faktoranalyser eller jämförelser med andra etablerade mått.\n58\t3\tvaliditet_reliabilitet\tA\tHur kan triangulering stärka validiteten?\tGenom att flera datakällor eller metoder används för att undersöka samma fenomen från olika håll.\n59\t3\tvaliditet_reliabilitet\tA\tHur bedömer du validitet när direkt observation saknas?\tGenom att kombinera teori, indirekta indikatorer och jämförelser med tidigare forskning eller alternativa mått.\n60\t3\tvaliditet_reliabilitet\tA\tHur påverkar confounding validity tolkningen?\tConfounders kan skapa skenbara samband och leda till felaktiga slutsatser.\n61\t4\tenkatdesign\tE\tVad är en dubbel fråga i enkät?\tEn fråga som innehåller två frågor i en och därför är svår att besvara.\n62\t4\tenkatdesign\tE\tVad är en ledande enkätfråga?\tEn fråga som antyder vilket svar som förväntas.\n63\t4\tenkatdesign\tE\tVad är en öppen fråga?\tEn fråga där respondenten svarar med egna ord utan fasta svarsalternativ.\n64\t4\tenkatdesign\tE\tVad är en sluten fråga?\tEn fråga där respondenten väljer mellan förutbestämda svarsalternativ.\n65\t4\tenkatdesign\tE\tVad är en filterfråga?\tEn fråga som används för att avgöra vilka följdfrågor som är relevanta för en respondent.\n66\t4\tenkatdesign\tE\tVarför gör man en pilotenkät?\tFör att testa frågornas tydlighet, flöde och tekniska funktion innan huvudstudien.\n67\t4\tenkatdesign\tE\tVad är ett neutralt svarsalternativ?\tEtt mittalternativ som gör det möjligt att inte ta tydlig ställning åt något håll.\n68\t4\tenkatdesign\tC\tHur konstruerar man en reliabel enkät?\tGenom tydliga frågor, konsekvent skala och pilotstudier.\n69\t4\tenkatdesign\tC\tHur påverkar frågeordning svarsmönster?\tTidiga frågor kan påverka hur respondenter tolkar senare frågor.\n70\t4\tenkatdesign\tC\tHur kan en enkät kritiseras metodologiskt?\tTill exempel för bias, otydliga frågor eller låg representativitet.\n71\t4\tenkatdesign\tC\tHur påverkar svarsskalan variationen i data?\tFler och tydligt avgränsade svarsalternativ kan fånga mer variation medan grova skalor kan dölja skillnader.\n72\t4\tenkatdesign\tC\tNär bör man använda öppna respektive slutna frågor?\tÖppna frågor passar när man vill fånga nyanser medan slutna frågor passar när jämförbarhet och kodning är viktigast.\n73\t4\tenkatdesign\tC\tHur kan social önskvärdhet minskas i en enkät?\tGenom neutrala formuleringar, anonymitet och frågor som inte signalerar ett önskat svar.\n74\t4\tenkatdesign\tA\tHur kan mätinstrumentets konstruktion påverka resultatet?\tFormuleringar, skalor och svarsalternativ kan påverka hur respondenter svarar.\n75\t4\tenkatdesign\tA\tHur kan modeeffekter påverka enkätsvar?\tSvar kan skilja sig mellan webbenkäter, telefonintervjuer och pappersenkäter eftersom situationen och kontakten med intervjuaren varierar.\n76\t4\tenkatdesign\tA\tHur kan översättning mellan språk påverka frågekvaliteten?\tNyanser kan gå förlorade eller ändras vilket kan påverka både validitet och jämförbarhet.\n77\t4\tenkatdesign\tA\tHur hanterar du avvägningen mellan kort enkät och hög begreppsvaliditet?\tGenom att prioritera centrala indikatorer och väga respondentbörda mot behovet av att täcka begreppet tillräckligt väl.\n78\t4\tenkatdesign\tA\tHur kan item nonresponse analyseras metodologiskt?\tGenom att undersöka vilka frågor som oftast lämnas obesvarade och om bortfallet är systematiskt kopplat till vissa grupper.\n79\t4\tenkatdesign\tA\tDiskutera hur svarsalternativ kan skapa mätfel.\tObalanserade, överlappande eller otydliga svarsalternativ kan styra svaren och ge missvisande mätningar.\n80\t4\tenkatdesign\tA\tHur kan standardiserade instruktioner påverka datakvaliteten?\tDe minskar variation i administrationen och gör svaren mer jämförbara mellan respondenter och intervjuare.\n81\t5\turval_representativitet\tE\tVad är bortfall?\tNär personer i urvalet inte deltar eller inte svarar.\n82\t5\turval_representativitet\tE\tVad är skillnaden mellan population och urval?\tPopulationen är hela gruppen man vill studera medan urvalet är den del man undersöker.\n83\t5\turval_representativitet\tE\tVad är slumpmässigt urval?\tNär varje individ i populationen har samma sannolikhet att bli vald.\n84\t5\turval_representativitet\tE\tVad är en pilotstudie?\tEn mindre teststudie som genomförs innan huvudstudien.\n85\t5\turval_representativitet\tE\tVad är representativitet?\tAtt urvalet liknar populationen på viktiga egenskaper så att slutsatser kan generaliseras bättre.\n86\t5\turval_representativitet\tE\tVad är ett bekvämlighetsurval?\tEtt urval där deltagare väljs för att de är lätta att nå snarare än genom sannolikhetsurval.\n87\t5\turval_representativitet\tE\tVad är ett stratifierat urval?\tEtt urval där populationen först delas in i delgrupper och där man sedan drar observationer inom varje grupp.\n88\t5\turval_representativitet\tC\tHur kan bortfall påverka resultaten?\tSystematiskt bortfall kan snedvrida resultaten.\n89\t5\turval_representativitet\tC\tHur kan representativitet bedömas?\tGenom att jämföra urvalets egenskaper med populationens.\n90\t5\turval_representativitet\tC\tHur kan social önskvärdhet påverka svaren?\tRespondenter kan ge svar som framställer dem i bättre dager.\n91\t5\turval_representativitet\tC\tHur kan en pilot förbättra en enkät?\tGenom att identifiera otydliga frågor eller tekniska problem.\n92\t5\turval_representativitet\tC\tHur kan självselektion snedvrida ett urval?\tOm deltagande bygger på eget intresse kan vissa typer av personer bli överrepresenterade.\n93\t5\turval_representativitet\tC\tNär kan viktning användas för att hantera urvalsskevhet?\tNär vissa grupper är över- eller underrepresenterade och man har information som gör det möjligt att justera för detta.\n94\t5\turval_representativitet\tA\tHur påverkar urvalets struktur generaliserbarhet?\tEtt snedvridet eller begränsat urval minskar möjligheten att generalisera resultaten.\n95\t5\turval_representativitet\tA\tHur kan klusterurval påverka precisionen?\tObservationer inom samma kluster tenderar att likna varandra vilket ofta ger större osäkerhet än ett enkelt slumpmässigt urval av samma storlek.\n96\t5\turval_representativitet\tA\tVilka problem uppstår vid icke-sannolikhetsurval?\tDet blir svårare att bedöma urvalsfel och att generalisera resultaten till en tydligt definierad population.\n97\t5\turval_representativitet\tA\tHur kan täckningsfel uppstå i urvalsramen?\tOm vissa delar av populationen saknas eller är felaktigt representerade i den lista som urvalet dras från.\n98\t5\turval_representativitet\tA\tHur kan panelattrition påverka slutsatser?\tOm vissa deltagare faller bort över tid kan resultaten bli skeva och mindre jämförbara mellan mättillfällen.\n99\t5\turval_representativitet\tA\tNär är generalisering analytisk snarare än statistisk?\tNär man främst generaliserar till teori eller mekanismer snarare än till en population via sannolikhetsurval.\n100\t5\turval_representativitet\tA\tHur kan fältarbete öka selektivt bortfall?\tGenom att kontaktmetoder, tidpunkter eller påminnelser fungerar bättre för vissa grupper än för andra.\n101\t6\tdeskriptiv_statistik\tE\tVad är medelvärde?\tMedelvärdet är summan av alla observationer dividerad med antalet observationer.\n102\t6\tdeskriptiv_statistik\tE\tVad är standardavvikelse?\tEtt mått på hur mycket observationer i genomsnitt avviker från medelvärdet.\n103\t6\tdeskriptiv_statistik\tE\tVad är korrelation?\tEtt mått på styrkan och riktningen i sambandet mellan två variabler.\n104\t6\tdeskriptiv_statistik\tE\tVad är deskriptiv statistik?\tStatistiska metoder som används för att sammanfatta och beskriva data.\n105\t6\tdeskriptiv_statistik\tE\tVad är en frekvenstabell?\tEn tabell som visar hur många observationer som finns i varje kategori eller värde i en variabel.\n106\t6\tdeskriptiv_statistik\tE\tVad visar ett histogram?\tEtt histogram visar hur värden i en kvantitativ variabel är fördelade över olika intervall.\n107\t6\tdeskriptiv_statistik\tE\tVad är medianvärdet?\tMedianen är det mittersta värdet i en ordnad fördelning.\n108\t6\tdeskriptiv_statistik\tE\tVad är typvärdet?\tTypvärdet är det värde som förekommer oftast i en variabel.\n109\t6\tdeskriptiv_statistik\tC\tVad visar ett spridningsdiagram?\tEtt spridningsdiagram visar relationen mellan två kvantitativa variabler genom att plotta observationer i ett koordinatsystem.\n110\t6\tdeskriptiv_statistik\tC\tHur kan standardisering användas i dataanalys?\tGenom att omvandla värden till en gemensam skala till exempel z-poäng så att variabler kan jämföras.\n111\t6\tdeskriptiv_statistik\tC\tHur kan man konstruera ett index av flera variabler?\tGenom att kombinera flera indikatorer till ett sammansatt mått till exempel genom att summera eller ta medelvärde.\n112\t6\tdeskriptiv_statistik\tC\tVad är skillnaden mellan tvärsnittsdata och tidsseriedata?\tTvärsnittsdata mäter många enheter vid en tidpunkt medan tidsseriedata följer samma variabel över tid.\n113\t6\tdeskriptiv_statistik\tC\tVad är ett lådagram?\tEtt diagram som visar median, kvartiler och eventuella extremvärden i en fördelning.\n114\t6\tdeskriptiv_statistik\tC\tHur tolkar man en z-poäng?\tDen visar hur många standardavvikelser en observation ligger över eller under medelvärdet.\n115\t6\tdeskriptiv_statistik\tA\tHur kan latent variabelanalys förbättra mätningen?\tGenom att modellera underliggande konstruktioner baserat på flera indikatorer och därmed minska mätfel.\n116\t6\tdeskriptiv_statistik\tA\tHur kan Ginikoefficienten användas för att analysera ojämlikhet?\tDen mäter hur ojämnt en resurs är fördelad i en population där högre värde innebär större ojämlikhet.\n117\t6\tdeskriptiv_statistik\tA\tHur kan transformation av variabler påverka analysresultat?\tGenom att ändra skalan eller distributionen vilket kan göra samband tydligare eller uppfylla modellantaganden.\n118\t6\tdeskriptiv_statistik\tA\tHur kan olika diagramtyper påverka tolkningen av data?\tOlika visualiseringar kan framhäva olika aspekter av variation och samband och därmed påverka hur resultaten förstås.\n119\t6\tdeskriptiv_statistik\tA\tHur kan extremvärden påverka deskriptiva mått?\tOutliers kan dra upp eller ner medelvärden och standardavvikelser och därmed ge en missvisande bild av den typiska observationen.\n120\t6\tdeskriptiv_statistik\tA\tNär är medianen mer informativ än medelvärdet?\tNär fördelningen är sned eller innehåller extremvärden som gör medelvärdet mindre representativt.\n121\t7\tinferentiell_statistik\tE\tVad är signifikans?\tEn bedömning av om ett observerat resultat sannolikt beror på slumpen eller inte.\n122\t7\tinferentiell_statistik\tE\tVad är ett p-värde?\tSannolikheten att observera ett lika extremt resultat om nollhypotesen är sann.\n123\t7\tinferentiell_statistik\tE\tVad är inferentiell statistik?\tStatistiska metoder som används för att dra slutsatser om en population baserat på ett urval.\n124\t7\tinferentiell_statistik\tE\tVad är ett konfidensintervall?\tEtt intervall som med en viss sannolikhet innehåller det sanna populationsvärdet.\n125\t7\tinferentiell_statistik\tE\tVad innebär centrala gränsvärdessatsen?\tAtt medelvärdet av många slumpmässiga observationer tenderar att bli ungefär normalfördelat när urvalet är tillräckligt stort.\n126\t7\tinferentiell_statistik\tE\tVad är ett urvalsfel?\tSkillnaden mellan ett urvals resultat och det sanna värdet i populationen.\n127\t7\tinferentiell_statistik\tC\tVad är skillnaden mellan statistisk och praktisk signifikans?\tStatistisk signifikans avser sannolikheten att resultatet beror på slumpen medan praktisk signifikans handlar om hur stor eller meningsfull effekten är.\n128\t7\tinferentiell_statistik\tC\tHur kan regressionsanalys misstolkas?\tGenom att tolka korrelation som kausalitet eller ignorera viktiga kontrollvariabler.\n129\t7\tinferentiell_statistik\tC\tHur påverkar urvalets storlek statistisk styrka?\tStörre urval ökar sannolikheten att upptäcka verkliga effekter.\n130\t7\tinferentiell_statistik\tC\tVad innebär ett chi²-test av oberoende?\tEtt test som undersöker om två kategoriska variabler är statistiskt oberoende av varandra.\n131\t7\tinferentiell_statistik\tC\tVad testar ett t-test av två medelvärden?\tOm medelvärdena i två grupper skiljer sig mer än vad som kan förklaras av slumpen.\n132\t7\tinferentiell_statistik\tC\tVad mäter Pearsons korrelationskoefficient r?\tStyrkan och riktningen i ett linjärt samband mellan två kvantitativa variabler.\n133\t7\tinferentiell_statistik\tA\tHur kan regressionsanalys användas och missbrukas?\tDen kan användas för att analysera samband men missbrukas om modeller tolkas kausalt utan lämplig design eller kontrollvariabler.\n134\t7\tinferentiell_statistik\tA\tHur kan statistisk signifikans dölja svaga effekter?\tI stora urval kan mycket små och praktiskt irrelevanta effekter bli statistiskt signifikanta.\n135\t7\tinferentiell_statistik\tA\tHur kan multivariat analys förändra tolkningen?\tGenom att kontrollera för flera variabler samtidigt kan tidigare observerade samband försvinna eller förändras.\n136\t7\tinferentiell_statistik\tA\tHur kan resultatens robusthet testas?\tGenom känslighetsanalyser, alternativa modelleringar och kontroll av antaganden.\n137\t7\tinferentiell_statistik\tA\tVad innebär ett typ I-fel i hypotesprövning?\tAtt man felaktigt förkastar en sann nollhypotes.\n138\t7\tinferentiell_statistik\tA\tVad innebär ett typ II-fel i hypotesprövning?\tAtt man misslyckas med att förkasta en falsk nollhypotes.\n139\t7\tinferentiell_statistik\tA\tHur kan multikollinearitet påverka regressionsanalys?\tNär oberoende variabler är starkt korrelerade blir koefficienter instabila och svåra att tolka.\n140\t7\tinferentiell_statistik\tA\tVad innebär residualanalys i regressionsmodeller?\tAtt analysera skillnaden mellan observerade och predicerade värden för att kontrollera modellens antaganden.\n"
+  </script>
   <script>
     const DATA_URL = "qna.tsv";
     const LEVELS = ["E", "C", "A"];
@@ -402,14 +420,21 @@
       drawInitialRow();
     }
 
+    async function loadTsv() {
+      if (location.protocol === "file:") {
+        return JSON.parse(document.getElementById("offline-tsv").textContent);
+      }
+
+      const response = await fetch(DATA_URL, { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`Could not load ${DATA_URL}`);
+      }
+      return response.text();
+    }
+
     async function init() {
       try {
-        const response = await fetch(DATA_URL, { cache: "no-store" });
-        if (!response.ok) {
-          throw new Error(`Could not load ${DATA_URL}`);
-        }
-
-        state.rows = parseTsv(await response.text());
+        state.rows = parseTsv(await loadTsv());
         restoreSession();
 
         // Drop used ids that are no longer present in the file.
