@@ -1,0 +1,170 @@
+---
+title: "Lab 01: Simple Linear Regression"
+subtitle: "Interactive OJS, R and Python using WebAssembly"
+author: "Nils Holmberg"
+format:
+  live-html:
+    embed-resources: true
+    toc: true
+pyodide:
+  packages:
+    - matplotlib
+---
+
+## Introduction
+
+This computer lab demonstrates three technologies for
+interactive data analysis directly in your web browser.
+
+- Observable JavaScript (OJS)
+- R using webR
+- Python using Pyodide
+
+No local installation of R or Python is required.
+
+## 1. Observable JavaScript
+
+Move the slider to change the value of the independent
+variable and observe the predicted outcome.
+
+```{ojs}
+//| echo: true
+
+viewof xvalue = Inputs.range(
+  [0, 10],
+  {
+    value: 5,
+    step: 0.1,
+    label: "Independent variable"
+  }
+)
+```
+
+```{ojs}
+//| echo: true
+
+prediction = 2 + 0.8 * xvalue
+```
+
+```{ojs}
+//| echo: false
+
+md`**Predicted outcome:** ${prediction.toFixed(2)}`
+```
+
+## 2. Linear regression using R
+
+Click Run to estimate a simple linear regression model.
+
+```{webr}
+#| autorun: false
+#| completion: true
+
+x <- c(1, 2, 3, 4, 5)
+y <- c(2, 4, 5, 8, 10)
+
+df <- data.frame(x, y)
+
+mod <- lm(y ~ x, data = df)
+
+plot(
+  df$x, df$y,
+  main = "Simple Linear Regression in R",
+  xlab = "Independent variable",
+  ylab = "Dependent variable",
+  pch = 19,
+  col = "steelblue"
+)
+
+abline(mod, col = "red", lwd = 2)
+
+summary(mod)
+```
+
+## 3. Linear regression using Python
+
+Click Run to estimate the equivalent regression model
+using Python.
+
+```{pyodide}
+#| autorun: false
+#| completion: true
+
+import statistics
+
+x = [1, 2, 3, 4, 5]
+y = [2, 4, 5, 8, 10]
+
+slope, intercept = statistics.linear_regression(x, y)
+
+r = statistics.correlation(x, y)
+
+print("Intercept:", round(intercept, 4))
+print("Slope:", round(slope, 4))
+print("Correlation:", round(r, 4))
+print("R-squared:", round(r**2, 4))
+```
+
+## 4. Python visualization
+
+```{pyodide}
+#| autorun: false
+#| completion: true
+
+import matplotlib.pyplot as plt
+import statistics
+
+x = [1, 2, 3, 4, 5]
+y = [2, 4, 5, 8, 10]
+
+slope, intercept = statistics.linear_regression(x, y)
+
+predicted = [intercept + slope * i for i in x]
+
+plt.figure(figsize=(7, 4))
+
+plt.scatter(x, y, color="steelblue")
+plt.plot(x, predicted, color="red")
+
+plt.xlabel("Independent variable")
+plt.ylabel("Dependent variable")
+plt.title("Simple Linear Regression in Python")
+
+plt.grid(alpha=0.3)
+plt.show()
+```
+
+## 5. Original webR example
+
+The following example uses the built-in R dataset
+containing observations of the Old Faithful geyser.
+
+```{webr}
+#| autorun: false
+#| completion: true
+
+mod <- lm(waiting ~ eruptions, data = faithful)
+
+plot(
+  faithful,
+  main = "Old Faithful Geyser Data",
+  xlab = "Eruption duration (minutes)",
+  ylab = "Waiting time (minutes)",
+  pch = 19,
+  col = "steelblue"
+)
+
+abline(mod, col = "red", lwd = 2)
+
+summary(mod)
+```
+
+## 6. Exercises
+
+1. Modify the JavaScript slider and observe the prediction.
+2. Run the R regression model.
+3. Run the Python regression model.
+4. Compare the estimated regression coefficients.
+5. Change the final dependent variable value from 10 to 20
+   in both languages.
+6. Explain how the regression coefficient changes.
